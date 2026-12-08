@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Employee</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Employee Details</h1>
+
+    <form method="POST">
+
+        <label>Employee ID</label>
+        <input type="text"
+               value="{{ employee.employee_id }}"
+               readonly>
+
+        <label>Employee Name</label>
+        <input type="text"
+               name="employee_name"
+               value="{{ employee.employee_name }}"
+               required>
+
+        <label>Department</label>
+        <input type="text"
+               name="department"
+               value="{{ employee.department }}"
+               required>
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               value="{{ employee.email }}"
+               required>
+
+        <button type="submit">Update Employee</button>
+
+    </form>
+
+    <a href="/employees">Back to Employees</a>
+
+</div>
+
+</body>
+</html>

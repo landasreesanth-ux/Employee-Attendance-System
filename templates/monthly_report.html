@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Attendance Report</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="monthly-container">
+
+    <h1>Monthly Attendance Report</h1>
+    <p class="monthly-subtitle">
+        View employee attendance performance month-wise
+    </p>
+
+    <div class="month-filter-card">
+
+        <form method="GET" action="/monthly-report"
+              class="month-filter-form">
+
+            <div class="month-field">
+                <label>Select Month</label>
+
+                <input
+                    type="month"
+                    name="month"
+                    value="{{ selected_month }}"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Generate Report
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2>Employee Attendance Summary</h2>
+
+    <table class="monthly-report-table">
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Present Days</th>
+                <th>Absent Days</th>
+                <th>Attendance %</th>
+                <th>Total Working Hours</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.employee_id }}</td>
+                <td>{{ record.employee_name }}</td>
+                <td>{{ record.department }}</td>
+                <td>{{ record.present_days }}</td>
+                <td>{{ record.absent_days }}</td>
+                <td>{{ "%.2f"|format((record.present_days / record.working_days * 100) if record.working_days else 0) }}%</td>
+                <td>{{ "%.2f"|format(record.total_hours) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No employees found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

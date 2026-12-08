@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance History</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Attendance History</h1>
+<p class="history-subtitle">View and manage employee attendance records</p>
+
+<div class="history-filter-card">
+
+    <form method="GET" action="/attendance-history" class="history-form">
+
+        <div class="history-field">
+            <label>Search Employee</label>
+            <input
+                type="text"
+                name="search"
+                placeholder="Employee ID or Name"
+                value="{{ search }}"
+            >
+        </div>
+
+        <div class="history-field">
+            <label>Filter by Date</label>
+            <input
+                type="date"
+                name="date"
+                value="{{ selected_date }}"
+            >
+        </div>
+
+        <div class="history-actions">
+            <button type="submit">Search Records</button>
+            <a href="/attendance-history" class="clear-btn">Clear Filters</a>
+        </div>
+
+    </form>
+
+</div>
+
+   <div class="history-heading">
+    <h2>Attendance Records</h2>
+    <a href="/export-attendance" class="export-btn">
+        Export to Excel
+    </a>
+</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Working Hours</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.employee_id }}</td>
+                <td>{{ record.employee_name }}</td>
+                <td>{{ record.department }}</td>
+                <td>{{ record.attendance_date }}</td>
+                <td>{{ record.check_in or '-' }}</td>
+                <td>{{ record.check_out or '-' }}</td>
+                <td>{{ record.working_hours or '-' }}</td>
+                <td>{{ record.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">No attendance records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

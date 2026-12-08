@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attendance Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Attendance Dashboard</h1>
+
+   <div class="nav-links">
+    <a href="/register">Register Employee</a>
+    <a href="/attendance-history">View Attendance History</a>
+    <a href="/employees">Employees Management</a>
+    <a href="/start-attendance">Start Attendance</a>
+    <a href="{{ url_for('monthly_report') }}">Monthly Report</a>
+</div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <p>{{ total_employees }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Present Today</h3>
+            <p>{{ present_today }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Absent Today</h3>
+            <p>{{ absent_today }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>{{ attendance_percentage }}%</p>
+        </div>
+
+    </div>
+
+    <h2>Attendance Records</h2>
+
+    <table>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Working Hours</th>
+            <th>Status</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row.employee_id }}</td>
+            <td>{{ row.employee_name }}</td>
+            <td>{{ row.department }}</td>
+            <td>{{ row.attendance_date }}</td>
+            <td>{{ row.check_in }}</td>
+            <td>{{ row.check_out }}</td>
+            <td>{{ row.working_hours }}</td>
+            <td>{{ row.status }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
